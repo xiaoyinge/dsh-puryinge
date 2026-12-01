@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*.log
+*.puryinge.bak
+.puryinge-tmp-*
+
+# 宿主包原始字节快照：只属于本机，绝不入库
+backups/
+
+# 本地安装/回滚脚本的临时备份
+*.bak-*
+*.bak-puryinge-*
+*.before-restore
+
+.DS_Store
+Thumbs.db

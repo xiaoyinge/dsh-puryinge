@@ -1,0 +1,54 @@
+{
+  "name": "dsh-puryinge",
+  "version": "0.2.0",
+  "description": "DeepSeek Harness 破甲插件：锚点化宿主补丁 + 提示词注入 + 分族回滚。Anchor-driven host patching for DSH.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": { "default": "./lib/index.js" },
+    "./anchors": "./lib/anchors.js",
+    "./registry": "./lib/registry.js",
+    "./panel": "./lib/panel/index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "puryinge": "bin/puryinge.js"
+  },
+  "files": [
+    "lib",
+    "bin",
+    "docs",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "probe": "node bin/puryinge.js --probe",
+    "apply": "node bin/puryinge.js --apply",
+    "revert": "node bin/puryinge.js --revert",
+    "test": "node --test test/*.test.mjs"
+  },
+  "license": "MIT",
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "jailbreak", "prompt", "anchor"],
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-tools": "*"
+  },
+  "engines": { "node": ">=18" },
+  "dshTarget": "0.2.1-rc.3",
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    },
+    "install": {
+      "preferred": "local"
+    }
+  }
+}
